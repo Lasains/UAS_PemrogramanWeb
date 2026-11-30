@@ -1,0 +1,86 @@
+##############################################
+# Laravel — Dependensi & Build
+##############################################
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/vendor
+/auth.json
+
+##############################################
+# Laravel — Environment & Kunci Sensitif
+##############################################
+.env
+.env.backup
+.env.production
+.env.staging
+.env.local
+/storage/*.key
+/storage/pail
+
+##############################################
+# Laravel — Cache & Log
+##############################################
+/.phpunit.cache
+.phpunit.result.cache
+/storage/logs/*.log
+/bootstrap/cache/*.php
+
+##############################################
+# File Sensitif Aplikasi
+##############################################
+# Upload KTP / KK warga (jangan pernah masuk repo)
+/storage/app/public/ktp_files/
+/storage/app/public/kk_files/
+/storage/app/public/lampiran/
+
+##############################################
+# Dokumen AI & Perencanaan Internal
+##############################################
+# Instruksi & konfigurasi AI agent
+.agents/
+.gemini/
+.obsidian/
+./stitch_assets
+# PRD, desain, dan dokumen perencanaan
+PRD_*.md
+DESAIN.md
+AGENTS.md
+list_skills.md
+*.task.md
+docs/tasks/
+docs/bug/
+
+# Skrip dan aset generator presentasi
+generate_presentation.py
+presentation_preview/
+stitch_assets/
+E_Surat_RT_Presentation.pdf
+E_Surat_RT_Presentation.pptx
+
+# Prompt & manifest Google Stitch / AI UI generator
+prompt.md
+stitch_manifest.json
+
+##############################################
+# IDE & Editor
+##############################################
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+##############################################
+# Log & Debug Sementara
+##############################################
+npm-debug.log
+yarn-error.log
+Homestead.json
+Homestead.yaml
