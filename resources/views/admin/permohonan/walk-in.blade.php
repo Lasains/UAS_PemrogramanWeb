@@ -25,16 +25,18 @@
     {{-- ============================================================ --}}
     {{-- HEADER FORM                                                  --}}
     {{-- ============================================================ --}}
-    <div class="bg-gradient-to-r from-amber-700 via-emerald-800 to-emerald-900 rounded-2xl shadow-sm p-6 text-white space-y-2">
+    <div class="bg-emerald-800 rounded-2xl shadow-sm p-6 text-white space-y-2">
         <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl flex-shrink-0">
-                👴👵
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                </svg>
             </div>
             <div>
                 <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">
                     Pelayanan Warga di Tempat (Walk-in / Warga Lansia)
                 </h1>
-                <p class="text-sm text-amber-100/90 mt-1">
+                <p class="text-sm text-emerald-100/80 mt-1">
                     Gunakan formulir ini jika warga lansia datang langsung ke rumah pengurus RT tanpa membawa smartphone atau akun web.
                 </p>
             </div>
@@ -45,7 +47,11 @@
     {{-- KOTAK INFORMASI LAYANAN INSTAN                               --}}
     {{-- ============================================================ --}}
     <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-        <span class="text-2xl flex-shrink-0">⚡</span>
+        <div class="flex-shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
         <div class="text-xs sm:text-sm text-emerald-950 space-y-1">
             <p class="font-bold text-emerald-900">
                 Penerbitan Seketika (Zero-Wait Service):
@@ -166,7 +172,10 @@
         <div id="walkin-requirements-box" class="hidden bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
-                    <span>📋</span> Pedoman Berkas Fisik Warga yang Perlu Diperiksa:
+                    <svg class="w-4 h-4 text-emerald-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    Pedoman Berkas Fisik Warga yang Perlu Diperiksa:
                 </span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900">
                     Cek Fisik
