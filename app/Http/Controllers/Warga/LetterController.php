@@ -45,9 +45,9 @@ class LetterController extends Controller
             'letter_type_id'  => ['required', 'integer', 'exists:letter_types,id'],
             'applicant_type'  => ['required', 'in:diri_sendiri,anggota_keluarga'],
             'purpose'         => ['required', 'string', 'min:10', 'max:1000'],
-            'ktp_file'        => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
-            'kk_file'         => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
-            'lampiran_file'   => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
+            'ktp_file'        => ['required', 'file', 'mimes:jpg,png,pdf', 'max:900'],
+            'kk_file'         => ['required', 'file', 'mimes:jpg,png,pdf', 'max:900'],
+            'lampiran_file'   => ['nullable', 'file', 'mimes:jpg,png,pdf', 'max:900'],
             'syarat_dipenuhi' => ['sometimes', 'accepted'],
         ];
 
