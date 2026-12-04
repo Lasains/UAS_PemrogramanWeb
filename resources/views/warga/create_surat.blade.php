@@ -373,13 +373,76 @@
         }
     }
 
-    // Tampilkan nama file yang dipilih
+    // Validasi file langsung saat dipilih (format: JPG/PNG/PDF, ukuran: maks. 2 MB).
+    // Aturan ini harus sama dengan validasi server di LetterController@store.
+    const FILE_ALLOWED_EXT = ['jpg', 'png', 'pdf'];
+    const FILE_MAX_BYTES   = 2 * 1024 * 1024; // 2 MB (setara max:2048 KB di Laravel)
+
+    const FILE_BOX_STATE_CLASSES = {
+        netral: ['border-slate-300', 'bg-slate-50'],
+        valid:  ['border-emerald-500', 'bg-emerald-50'],
+        salah:  ['border-rose-400', 'bg-rose-50']
+    };
+    const FILE_BOX_ALL_CLASSES = [
+        'border-slate-300', 'bg-slate-50',
+        'border-emerald-500', 'bg-emerald-50',
+        'border-rose-400', 'bg-rose-50',
+        'hover:border-emerald-400', 'hover:bg-emerald-50'
+    ];
+    const FILE_TEXT_ALL_CLASSES = ['text-emerald-700', 'text-rose-600'];
+
+    // Ubah warna kotak unggah (label pembungkus input) sesuai status
+    function setFileBoxState(input, state) {
+        const box = input.closest('label');
+        if (!box) return;
+        box.classList.remove(...FILE_BOX_ALL_CLASSES);
+        box.classList.add(...FILE_BOX_STATE_CLASSES[state]);
+        if (state === 'netral') {
+            box.classList.add('hover:border-emerald-400', 'hover:bg-emerald-50');
+        }
+    }
+
+    // Tampilkan nama file yang dipilih + periksa format & ukurannya
     function showFileName(input, labelId) {
         const label = document.getElementById(labelId);
-        if (input.files && input.files.length > 0) {
-            label.textContent = '✔ ' + input.files[0].name;
-            label.classList.remove('hidden');
+        if (!label) return;
+
+        // Pengguna membatalkan pilihan file -> kembali ke tampilan awal
+        if (!input.files || input.files.length === 0) {
+            label.textContent = '';
+            label.classList.add('hidden');
+            label.classList.remove(...FILE_TEXT_ALL_CLASSES);
+            setFileBoxState(input, 'netral');
+            return;
         }
+
+        const file = input.files[0];
+        const dotIndex  = file.name.lastIndexOf('.');
+        const extension = dotIndex >= 0 ? file.name.slice(dotIndex + 1).toLowerCase() : '';
+
+        let errorMessage = '';
+        if (!FILE_ALLOWED_EXT.includes(extension)) {
+            errorMessage = 'Format file tidak sesuai. Gunakan JPG, PNG, atau PDF.';
+        } else if (file.size > FILE_MAX_BYTES) {
+            errorMessage = 'Ukuran file melebihi batas maksimal 2 MB.';
+        }
+
+        label.classList.remove(...FILE_TEXT_ALL_CLASSES);
+
+        if (errorMessage) {
+            // File tidak valid: indikator merah, kosongkan input agar tidak ikut terkirim ke server
+            input.value = '';
+            label.textContent = '✖ ' + errorMessage;
+            label.classList.add('text-rose-600');
+            setFileBoxState(input, 'salah');
+        } else {
+            // File valid: indikator hijau + nama file
+            label.textContent = '✔ ' + file.name;
+            label.classList.add('text-emerald-700');
+            setFileBoxState(input, 'valid');
+        }
+
+        label.classList.remove('hidden');
     }
 
     // Perbarui kotak persyaratan dinamis sesuai pilihan jenis surat
