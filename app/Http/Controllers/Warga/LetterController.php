@@ -9,6 +9,7 @@ use App\Services\LetterPdfService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -28,26 +29,32 @@ class LetterController extends Controller
         ]);
     }
 
-    /**
-     * Simpan permohonan surat baru ke database.
-     * - Validasi file KTP/KK: jpg,jpeg,png,pdf, max 2MB.
-     * - Dukungan pemohon "Diri Sendiri" vs "Anggota Keluarga".
-     * - Status awal selalu 'menunggu'.
-     */
     public function store(Request $request): RedirectResponse
     {
         $user = auth()->user();
 
-        // ----------------------------------------------------------------
-        // Validasi
-        // ----------------------------------------------------------------
+        // Catatan: rule bawaan 'mimes:jpg' di Laravel juga ikut meloloskan JPEG
+        // (jpg & jpeg dianggap satu jenis). Karena JPEG harus ditolak, ditambahkan
+        // pemeriksaan ekstensi asli file lewat closure di bawah ini.
+        $onlyJpgPngPdf = function (string $attribute, mixed $value, \Closure $fail): void {
+            if (! $value instanceof UploadedFile) {
+                return;
+            }
+
+            $extension = strtolower($value->getClientOriginalExtension());
+
+            if (! in_array($extension, ['jpg', 'png', 'pdf'], true)) {
+                $fail('Format file tidak sesuai. Gunakan JPG, PNG, atau PDF.');
+            }
+        };
+
         $rules = [
             'letter_type_id'  => ['required', 'integer', 'exists:letter_types,id'],
             'applicant_type'  => ['required', 'in:diri_sendiri,anggota_keluarga'],
             'purpose'         => ['required', 'string', 'min:10', 'max:1000'],
-            'ktp_file'        => ['required', 'file', 'mimes:jpg,png,pdf', 'max:900'],
-            'kk_file'         => ['required', 'file', 'mimes:jpg,png,pdf', 'max:900'],
-            'lampiran_file'   => ['nullable', 'file', 'mimes:jpg,png,pdf', 'max:900'],
+            'ktp_file'        => ['required', 'file', 'mimes:jpg,png,pdf', $onlyJpgPngPdf, 'max:2048'],
+            'kk_file'         => ['required', 'file', 'mimes:jpg,png,pdf', $onlyJpgPngPdf, 'max:2048'],
+            'lampiran_file'   => ['nullable', 'file', 'mimes:jpg,png,pdf', $onlyJpgPngPdf, 'max:2048'],
             'syarat_dipenuhi' => ['sometimes', 'accepted'],
         ];
 
@@ -64,13 +71,19 @@ class LetterController extends Controller
             'purpose.required'         => 'Kolom keperluan wajib diisi.',
             'purpose.min'              => 'Keperluan minimal 10 karakter agar jelas.',
             'ktp_file.required'        => 'File foto KTP wajib diunggah.',
-            'ktp_file.mimes'           => 'Format file KTP harus JPG, PNG, atau PDF.',
-            'ktp_file.max'             => 'Ukuran file KTP tidak boleh lebih dari 2MB.',
+            'ktp_file.file'            => 'File KTP tidak valid.',
+            'ktp_file.mimes'           => 'Format file tidak sesuai. Gunakan JPG, PNG, atau PDF.',
+            'ktp_file.max'             => 'Ukuran file melebihi batas maksimal 2 MB.',
+            'ktp_file.uploaded'        => 'Ukuran file melebihi batas maksimal 2 MB.',
             'kk_file.required'         => 'File foto Kartu Keluarga wajib diunggah.',
-            'kk_file.mimes'            => 'Format file KK harus JPG, PNG, atau PDF.',
-            'kk_file.max'              => 'Ukuran file KK tidak boleh lebih dari 2MB.',
-            'lampiran_file.mimes'      => 'Format berkas pendukung harus JPG, PNG, atau PDF.',
-            'lampiran_file.max'        => 'Ukuran berkas pendukung tidak boleh lebih dari 2MB.',
+            'kk_file.file'             => 'File Kartu Keluarga tidak valid.',
+            'kk_file.mimes'            => 'Format file tidak sesuai. Gunakan JPG, PNG, atau PDF.',
+            'kk_file.max'              => 'Ukuran file melebihi batas maksimal 2 MB.',
+            'kk_file.uploaded'         => 'Ukuran file melebihi batas maksimal 2 MB.',
+            'lampiran_file.file'       => 'Berkas pendukung tidak valid.',
+            'lampiran_file.mimes'      => 'Format file tidak sesuai. Gunakan JPG, PNG, atau PDF.',
+            'lampiran_file.max'        => 'Ukuran file melebihi batas maksimal 2 MB.',
+            'lampiran_file.uploaded'   => 'Ukuran file melebihi batas maksimal 2 MB.',
             'syarat_dipenuhi.accepted' => 'Anda wajib menyetujui pernyataan pemenuhan persyaratan berkas.',
             'applicant_name.required'  => 'Nama anggota keluarga wajib diisi.',
             'applicant_nik.required'   => 'NIK anggota keluarga wajib diisi (16 digit).',
